@@ -1,127 +1,167 @@
-🛡️ Phishing Detector Browser Extension
 
-A browser extension that analyzes the URL of the currently open webpage and identifies common characteristics associated with potentially suspicious or phishing URLs.
+# 🛡️ Phishing Detector Browser Extension
 
-The project uses a rule-based heuristic approach to calculate a risk score and explain which indicators were detected.
+A lightweight Chrome browser extension that analyzes the URL of the currently active webpage and identifies patterns commonly associated with suspicious or phishing URLs.
 
-🚀 Features
+The project uses a **rule-based heuristic detection approach** to calculate a risk score and explain which suspicious indicators were detected.
 
-- Checks the current webpage URL
-- Detects IP addresses used instead of domain names
-- Checks for unusually long URLs
-- Detects suspicious keywords
-- Checks whether the website uses HTTPS
-- Detects "@" symbols in URLs
-- Checks for unusually deep subdomains
-- Detects multiple encoded characters
-- Calculates a risk score
-- Displays reasons behind the score
-- Provides Low Risk, Suspicious, and High Risk classifications
+This project was developed as a cybersecurity learning project to understand URL analysis, browser extension development, and basic phishing detection techniques.
 
-⚙️ How It Works
+## 🚀 Features
 
-The extension follows this basic process:
+- Analyzes the URL of the currently active browser tab.
+- Detects IP addresses used instead of domain names.
+- Identifies unusually long URLs.
+- Detects suspicious keywords such as `login`, `verify`, `password`, and `bank`.
+- Checks whether a website uses HTTPS.
+- Detects the presence of `@` symbols in URLs.
+- Identifies hostnames with unusually many subdomains.
+- Detects multiple URL-encoded characters.
+- Calculates a risk score based on detected indicators.
+- Displays the reasons behind the risk score.
+- Classifies URLs into three risk levels:
+  - 🟢 Low Risk
+  - 🟡 Suspicious
+  - 🔴 High Risk
 
-Current Webpage
-      ↓
-Extract URL
-      ↓
-Analyze URL
-      ↓
-Check Suspicious Indicators
-      ↓
-Calculate Risk Score
-      ↓
-Determine Risk Level
-      ↓
-Display Result & Reasons
+## ⚙️ How It Works
 
-🔍 Detection Rules
+The extension follows a simple URL-analysis workflow:
 
-Indicator| Score
-IP address used as hostname| +25
-Unusually long URL| +10
-Suspicious keyword detected| +10
-Website is not using HTTPS| +10
-"@" symbol in URL| +20
-Unusually many subdomains| +10
-Many encoded characters| +10
+```text
+User opens a webpage
+        ↓
+Clicks the browser extension
+        ↓
+Extracts the active tab URL
+        ↓
+Analyzes URL characteristics
+        ↓
+Checks suspicious indicators
+        ↓
+Calculates risk score
+        ↓
+Determines risk classification
+        ↓
+Displays result and detection reasons
+```
 
-Risk Levels
+## 🔍 Detection Rules
 
-Score| Classification
-0–30| 🟢 Low Risk
-31–60| 🟡 Suspicious
-61+| 🔴 High Risk
+The extension currently uses seven heuristic rules.
 
-🧪 Testing
+| Indicator | Risk Score |
+|---|---:|
+| IP address used as hostname | +25 |
+| URL length greater than 100 characters | +10 |
+| Suspicious keyword detected | +10 |
+| Website not using HTTPS | +10 |
+| `@` symbol found in URL | +20 |
+| More than four hostname components | +10 |
+| Five or more encoded character sequences | +10 |
 
-The extension was tested using different URL patterns, including:
+### Risk Classification
+
+| Score | Classification |
+|---|---|
+| 0–30 | 🟢 Low Risk |
+| 31–60 | 🟡 Suspicious |
+| 61+ | 🔴 High Risk |
+
+**Note:** These scores are manually assigned heuristic weights. They do not represent the actual probability that a website is malicious.
+
+## 🧪 Testing
+
+The extension was tested using safe URL patterns representing different scenarios:
 
 - Normal HTTPS URLs
-- URLs containing suspicious keywords
 - HTTP URLs
+- URLs containing suspicious keywords
 - IP-address-based URLs
-- URLs containing "@"
+- URLs containing `@` symbols
 - URLs with multiple subdomains
-- Long URLs
+- Unusually long URLs
 - URLs containing encoded characters
 
-Testing was performed using safe test URLs and patterns rather than intentionally visiting real phishing websites.
+Testing focused on checking whether the configured rules correctly identified the selected URL patterns. Real phishing websites were not intentionally visited.
 
-💻 Installation
+## 💻 Installation
 
-1. Download or clone this repository.
+1. Clone or download this repository.
 2. Open Google Chrome.
-3. Go to:
+3. Navigate to `chrome://extensions`.
+4. Enable **Developer mode**.
+5. Click **Load unpacked**.
+6. Select the `phising detector` folder containing `manifest.json`.
+7. Open a webpage.
+8. Click the Phishing Detector extension.
+9. Click **Check Website** to analyze the current URL.
 
-chrome://extensions
+## ⚠️ Limitations
 
-4. Enable Developer mode.
-5. Select Load unpacked.
-6. Select the project folder.
-7. The Phishing Detector extension will appear in Chrome.
-8. Open a webpage and click the extension to analyze its URL.
+Although the extension can identify some suspicious URL patterns, it has several limitations:
 
-⚠️ Limitations
+### 1. Rule-Based Detection Only
+The extension relies on predefined URL patterns and manually assigned risk scores. It does not use machine learning or advanced phishing detection algorithms.
 
-This project uses rule-based heuristic detection. A suspicious indicator does not necessarily mean that a website is malicious.
+### 2. False Positives
+Legitimate websites may contain suspicious-looking characteristics, such as long URLs, security-related keywords, encoded characters, or multiple subdomains. These may incorrectly increase the risk score.
 
-For example, legitimate websites may:
+### 3. False Negatives
+Some phishing websites use clean-looking URLs that do not trigger any of the configured rules. Such websites may receive a Low Risk classification even when they are malicious.
 
-- Use long URLs
-- Contain words such as "login" or "account"
-- Have many URL parameters
-- Use encoded characters
+### 4. No Threat Intelligence Integration
+The current implementation does not connect to external threat intelligence services, malicious URL databases, or domain reputation APIs.
 
-Therefore, the risk score should be treated as an indicator of suspicion, not a definitive phishing verdict.
+### 5. No Webpage Content Analysis
+The extension analyzes URL characteristics only. It does not inspect webpage HTML, login forms, JavaScript behaviour, page content, or other elements that could indicate phishing activity.
 
-The extension does not currently guarantee detection of all phishing websites.
+### 6. No Redirect Analysis
+The extension does not follow redirect chains or verify whether the final destination differs from the original URL.
 
-🔮 Future Improvements
+### 7. Manual Scanning
+The extension performs analysis only when the user opens it and clicks the **Check Website** button. It does not continuously monitor webpages in the background.
 
-Possible future improvements include:
+### 8. Simplified URL Validation
+The current implementation uses basic string and hostname checks. For example, its IPv4 pattern does not validate whether each IP address segment is within the valid numerical range.
 
-- Integration with threat-intelligence APIs
-- Domain reputation checking
-- Machine-learning-based classification
-- Better legitimate-domain recognition
-- More advanced URL analysis
-- Improved false-positive handling
-- Automatic background scanning
-- More detailed security reports
-- Improved UI and visualization
+### Important Security Note
 
-🛠️ Technologies Used
+A Low Risk result does not guarantee that a website is safe, and a High Risk result does not automatically prove that it is malicious.
+
+The risk score should be treated as an initial warning indicator, not a definitive security verdict. Users should independently verify suspicious websites before entering credentials or sensitive information.
+
+## 🔮 Future Improvements
+
+Possible improvements to make the project more effective include:
+
+- Integration with threat intelligence APIs.
+- Domain reputation checking.
+- Machine-learning-based URL classification.
+- Improved URL parsing and validation.
+- Redirect-chain analysis.
+- Better legitimate-domain recognition.
+- Improved false-positive and false-negative handling.
+- Automatic background URL scanning.
+- More detailed security reports.
+- Improved user interface and visualization.
+- Testing with labelled phishing and legitimate URL datasets.
+
+## 🛠️ Technologies Used
 
 - HTML
 - CSS
 - JavaScript
 - Chrome Extension APIs
-- GitHub
+- Chrome Extension Manifest V3
+- Git and GitHub
 
-🎯 Project Goal
+## 🎯 Project Objective
 
-The goal of this project is to understand how browser extensions can analyze URLs and how basic security heuristics can be combined to identify potentially suspicious webpages.
+The objective of this project was to understand how browser extensions can access webpage URLs, apply basic security heuristics, and identify potentially suspicious URL characteristics.
 
-This project was built as a cybersecurity learning and portfolio project.
+Through this project, I explored basic phishing indicators, URL analysis, risk scoring, and browser extension development.
+
+**Project Type:** Cybersecurity Learning & Portfolio Project
+
+**Current Status:** Basic rule-based URL analysis prototype.
